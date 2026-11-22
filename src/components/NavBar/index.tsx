@@ -1,8 +1,10 @@
+
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
-
+import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
+import { MoonIcon, SunIcon } from "lucide-react";
+import { useTheme } from "next-themes";
 
 const navigationItems = [
   { id: "home", label: "Início", href: "#home" },
@@ -11,98 +13,117 @@ const navigationItems = [
   { id: "contact", label: "Contato", href: "#contact" },
 ] as const;
 
-type NavigationItem = (typeof navigationItems)[number]["id"];
-
-type Indicator = {
-  left: number;
-  width: number;
+export type NavBarProps = {
+  className?: string;
 };
 
-export function NavBar() {
-  const [activeItem, setActiveItem] = useState<NavigationItem>("home");
-  const [indicator, setIndicator] = useState<Indicator | null>(null);
-  const listRef = useRef<HTMLUListElement>(null);
-  const itemRefs = useRef<Record<NavigationItem, HTMLAnchorElement | null>>({
-    home: null,
-    about: null,
-    projects: null,
-    contact: null,
-  });
+export function NavBar({ className }: NavBarProps) {
+  const { theme, setTheme } = useTheme();
+  const [activeSection, setActiveSection] = useState("home");
 
-  useLayoutEffect(() => {
-    const updateIndicator = () => {
-      const list = listRef.current;
-      const activeElement = itemRefs.current[activeItem];
+  useEffect(() => {
+    const sections = navigationItems
+      .map((item) => document.getElementById(item.id))
+      .filter((section): section is HTMLElement => section !== null);
 
-      if (!list || !activeElement) return;
+    if (!sections.length) return;
 
-      const listRect = list.getBoundingClientRect();
-      const itemRect = activeElement.getBoundingClientRect();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visibleSections = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort(
+            (a, b) =>
+              b.intersectionRatio - a.intersectionRatio,
+          );
 
-      setIndicator({
-        left: itemRect.left - listRect.left,
-        width: itemRect.width,
-      });
-    };
+        if (visibleSections.length > 0) {
+          setActiveSection(visibleSections[0].target.id);
+        }
+      },
+      {
+        rootMargin: "-20% 0px -60% 0px",
+        threshold: 0,
+      },
+    );
 
-    updateIndicator();
+    sections.forEach((section) => observer.observe(section));
 
-    const resizeObserver = new ResizeObserver(updateIndicator);
-    if (listRef.current) resizeObserver.observe(listRef.current);
-    if (itemRefs.current[activeItem]) {
-      resizeObserver.observe(itemRefs.current[activeItem]);
-    }
-    window.addEventListener("resize", updateIndicator);
-
-    return () => {
-      resizeObserver.disconnect();
-      window.removeEventListener("resize", updateIndicator);
-    };
-  }, [activeItem]);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <nav
-      aria-label="Navegação principal"
-      className="fixed top-6 left-1/2 z-50 -translate-x-1/2"
+    <header
+      className={cn(
+        "sticky top-0 z-50 border-b border-border bg-background px-6 sm:px-8",
+        className,
+      )}
     >
-      <ul
-        ref={listRef}
-        className="relative flex items-center gap-1 rounded-full border border-border/60 bg-background/70 p-1.5 shadow-lg backdrop-blur-md"
-      >
-        {indicator && (
-          <span
-            aria-hidden="true"
-            className="absolute top-1.5 bottom-1.5 rounded-full bg-primary shadow-sm transition-[left,width] duration-300 ease-out"
-            style={{ left: indicator.left, width: indicator.width }}
-          />
-        )}
+      <div className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between">
+        <a
+          href="#home"
+          className="font-heading text-base font-semibold tracking-tight text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+        >
+          Vinny7x<span className="text-primary">.</span>dev
+        </a>
 
-        {navigationItems.map((item) => {
-          const isActive = activeItem === item.id;
+        <nav aria-label="Navegação principal">
+          <ul className="flex items-center gap-3.5 sm:gap-7">
+            {navigationItems.map((item) => {
+              const isActive = activeSection === item.id;
 
-          return (
-            <li key={item.id} className="relative z-10">
-              <a
-                ref={(element) => {
-                  itemRefs.current[item.id] = element;
-                }}
-                href={item.href}
-                onClick={() => setActiveItem(item.id)}
-                aria-current={isActive ? "page" : undefined}
-                className={cn(
-                  "inline-flex items-center rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300",
-                  isActive
-                    ? "text-primary-foreground"
-                    : "text-muted-foreground hover:bg-muted/60 hover:text-foreground",
-                )}
+              return (
+                <li key={item.id}>
+                  <a
+                    href={item.href}
+                    aria-current={isActive ? "location" : undefined}
+                    onClick={() => setActiveSection(item.id)}
+                    className={cn(
+                      "group relative block py-2 text-[13px] transition-colors duration-200 sm:text-sm",
+                      isActive
+                        ? "text-foreground"
+                        : "text-muted-foreground hover:text-foreground",
+                    )}
+                  >
+                    {item.label}
+
+                    <span
+                      className={cn(
+                        "absolute right-0 bottom-0 left-0 h-0.5 origin-left rounded-full bg-primary transition-transform duration-300 ease-out",
+                        isActive
+                          ? "scale-x-100"
+                          : "scale-x-0 group-hover:scale-x-100",
+                      )}
+                    />
+                  </a>
+                </li>
+              );
+            })}
+
+            <li>
+              <button
+                type="button"
+                aria-label={
+                  theme === "dark"
+                    ? "Ativar tema claro"
+                    : "Ativar tema escuro"
+                }
+                onClick={() =>
+                  setTheme(theme === "dark" ? "light" : "dark")
+                }
+                className="flex justify-center text-muted-foreground transition-colors duration-200 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary cursor-pointer"
               >
-                {item.label}
-              </a>
+                {theme === "dark" ? (
+                  <SunIcon size={18} />
+                ) : (
+                  <MoonIcon size={18} />
+                )}
+              </button>
             </li>
-          );
-        })}
-      </ul>
-    </nav>
+          </ul>
+        </nav>
+      </div>
+    </header>
   );
 }
 
