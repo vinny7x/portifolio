@@ -9,6 +9,7 @@ import {
   SiSqlite,
   SiTailwindcss,
   SiTypescript,
+  SiVite,
 } from "react-icons/si";
 
 export const techIcons = {
@@ -22,4 +23,6 @@ export const techIcons = {
   MongoDB: SiMongodb,
   SQLite: SiSqlite,
   "Drizzle ORM": SiDrizzle,
+  "ReactJs": SiReact,
+  Vite: SiVite,
 } as const;

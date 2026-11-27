@@ -1,11 +1,15 @@
-
 [
   {
     "id": "linkeduca",
     "title": "LinkEduca",
     "description": "Plataforma educacional voltada à democratização do acesso à educação. Desenvolvida como parte de uma atividade extensionista.",
     "image": "/images/projects/linkeduca.png",
-    "technologies": ["Next.js", "TypeScript", "Tailwind CSS"],
+    "technologies": [
+      "Vite",
+      "ReactJs",
+      "TypeScript",
+      "Tailwind CSS"
+    ],
     "github": "https://github.com/vinny7x/LinkEduca",
     "demo": "https://linkeduca.netlify.app",
     "featured": false
@@ -15,17 +19,26 @@
     "title": "ZenTime",
     "description": "Aplicação de produtividade baseada na técnica Pomodoro, criada para organizar períodos de foco e descanso.",
     "image": "/images/projects/zentime.png",
-    "technologies": ["Next.js", "TypeScript", "Tailwind CSS"],
+    "technologies": [
+      "Vite",
+      "ReactJs",
+      "TypeScript",
+      "Tailwind CSS"
+    ],
     "github": "https://github.com/vinny7x/ZenTime-pomodoro",
     "demo": "https://zentime-pomodoro.netlify.app",
-    "featured": true
+    "featured": false
   },
   {
     "id": "the-blog",
     "title": "The Blog",
     "description": "Projeto de blog desenvolvido para explorar a criação e publicação de conteúdo em uma aplicação web.",
     "image": "/images/projects/the-blog.png",
-    "technologies": ["Next.js", "TypeScript", "SQLite"],
+    "technologies": [
+      "Next.js",
+      "TypeScript",
+      "SQLite"
+    ],
     "github": "https://github.com/vinny7x/next-blog",
     "demo": "https://blog.vinny7x.dedyn.io",
     "featured": false
@@ -35,9 +48,29 @@
     "title": "Minha Estante",
     "description": "Aplicação para organizar livros, acompanhar leituras e construir uma biblioteca pessoal.",
     "image": "/images/projects/minha-estante.png",
-    "technologies": ["Next.js", "TypeScript", "PostgreSQL", "Drizzle ORM"],
+    "technologies": [
+      "Next.js",
+      "TypeScript",
+      "PostgreSQL",
+      "Drizzle ORM"
+    ],
     "github": "https://github.com/vinny7x/minha-estante",
     "demo": "https://minhaestante-v.vercel.app",
+    "featured": true
+  },
+  {
+    "id": "mr-pumpking",
+    "title": "Mr. Pumpking",
+    "description": "Pagina de links, desenvolvida para um streamer de jogos, com o objetivo de centralizar e organizar seus links.",
+    "image": "/images/projects/mr-pumpking.png",
+    "technologies": [
+      "Vite",
+      "ReactJs",
+      "TypeScript",
+      "Tailwind CSS"
+    ],
+    "github": "https://github.com/vinny7x/portfolio",
+    "demo": "https://portfolio.vinny7x.dedyn.io",
     "featured": true
   }
 ]
