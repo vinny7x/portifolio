@@ -1,6 +1,7 @@
 import { CodeXmlIcon, GraduationCapIcon } from "lucide-react";
 
 import AboutSection from "@/components/AboutSection";
+import ContactSection from "@/components/ContactSection";
 import HeroSection from "@/components/HeroSection";
 import NavBar from "@/components/NavBar";
 import SiteFooter from "@/components/SiteFooter";
@@ -38,6 +39,7 @@ export default function Home() {
         />
         <AboutSection />
         <ProjectsSection />
+        <ContactSection />
       </main>
       <SiteFooter />
     </>
