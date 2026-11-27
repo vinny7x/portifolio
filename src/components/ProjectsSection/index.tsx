@@ -15,7 +15,7 @@ function ProjectsSection() {
     const [isBeginning, setIsBeginning] = useState(true);
     const [isEnd, setIsEnd] = useState(false);
     const [fill, setFill] = useState(0); // 0 a 100
-
+    const [swiperReady, setSwiperReady] = useState(false);
     const syncState = (s: SwiperType) => {
         setIsBeginning(s.isBeginning);
         setIsEnd(s.isEnd);
@@ -53,6 +53,7 @@ function ProjectsSection() {
                 </div>
 
                 <Swiper
+                    watchOverflow
                     spaceBetween={20}
                     slidesPerView={1}
                     breakpoints={{
@@ -62,15 +63,16 @@ function ProjectsSection() {
                     onSwiper={(s) => {
                         setSwiper(s);
                         syncState(s);
+                        setSwiperReady(true);
                     }}
                     onSlideChange={syncState}
                     onProgress={syncState}
                     onResize={syncState}
                     onBreakpoint={syncState}
-                    className="mt-10"
+                    className={`mt-10 w-full min-w-0 transition-opacity duration-150 ${swiperReady ? "opacity-100" : "opacity-0"}`}
                 >
                     {projectsSorted.map((project) => (
-                        <SwiperSlide key={project.id} className="h-auto!">
+                        <SwiperSlide key={project.id} className="h-auto min-w-0">
                             <Card project={project} />
                         </SwiperSlide>
                     ))}
