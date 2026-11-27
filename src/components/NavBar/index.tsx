@@ -1,7 +1,6 @@
-
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { cn } from "@/lib/utils";
 import { MoonIcon, SunIcon } from "lucide-react";
 import { useTheme } from "next-themes";
@@ -18,9 +17,9 @@ export type NavBarProps = {
 };
 
 export function NavBar({ className }: NavBarProps) {
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   const [activeSection, setActiveSection] = useState("home");
-
+  const mounted = useMounted();
   useEffect(() => {
     const sections = navigationItems
       .map((item) => document.getElementById(item.id))
@@ -104,16 +103,19 @@ export function NavBar({ className }: NavBarProps) {
               <button
                 type="button"
                 aria-label={
-                  theme === "dark"
+                  !mounted ? "Carregando tema..." :
+                  resolvedTheme === "dark"
                     ? "Ativar tema claro"
                     : "Ativar tema escuro"
                 }
                 onClick={() =>
-                  setTheme(theme === "dark" ? "light" : "dark")
+                  setTheme(resolvedTheme === "dark" ? "light" : "dark")
                 }
-                className="flex justify-center text-muted-foreground transition-colors duration-200 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary cursor-pointer"
+                className="flex cursor-pointer justify-center text-muted-foreground transition-colors duration-200 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
               >
-                {theme === "dark" ? (
+                {!mounted ? (
+                  <span className="size-4.5" />
+                ) : resolvedTheme === "dark" ? (
                   <SunIcon size={18} />
                 ) : (
                   <MoonIcon size={18} />
@@ -128,3 +130,11 @@ export function NavBar({ className }: NavBarProps) {
 }
 
 export default NavBar;
+
+function useMounted() {
+  return useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
+}
