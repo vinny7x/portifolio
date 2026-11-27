@@ -4,6 +4,7 @@ import AboutSection from "@/components/AboutSection";
 import HeroSection from "@/components/HeroSection";
 import NavBar from "@/components/NavBar";
 import SiteFooter from "@/components/SiteFooter";
+import ProjectsSection from "@/components/ProjectsSection";
 
 export default function Home() {
   return (
@@ -36,8 +37,8 @@ export default function Home() {
           }}
         />
         <AboutSection />
+        <ProjectsSection />
       </main>
-
       <SiteFooter />
     </>
   );
