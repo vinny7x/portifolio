@@ -1,3 +1,6 @@
+import type { CSSProperties } from "react";
+
+import { techColors } from "@/data/tech-colors";
 import { techIcons } from "@/data/tech-icons";
 import { Project } from "@/types/project";
 import { ExternalLink, StarIcon } from "lucide-react";
@@ -15,6 +18,7 @@ function Card({ project }: { project: Project; }) {
                     src={project.image}
                     alt={project.title}
                     fill
+                    preload={project.featured}
                     sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                     className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
@@ -41,11 +45,20 @@ function Card({ project }: { project: Project; }) {
                 <ul className="mt-5 flex flex-wrap gap-1.5">
                     {project.technologies.map((tech) => {
                         const Icon = techIcons[tech as keyof typeof techIcons];
+                        const color = techColors[tech];
 
                         return (
                             <li
                                 key={tech.toString()}
-                                className="inline-flex items-center gap-1.5 rounded-md border border-border bg-elevated/60 px-2 py-1 text-[11px] text-muted-foreground"
+                                style={
+                                    color
+                                        ? ({
+                                            "--tech-color": color.light,
+                                            "--tech-color-dark": color.dark,
+                                        } as CSSProperties)
+                                        : undefined
+                                }
+                                className="inline-flex items-center gap-1.5 rounded-md border border-border bg-elevated/60 px-2 py-1 text-[11px] text-muted-foreground transition-colors duration-200 hover:border-(--tech-color) hover:[&>svg]:text-(--tech-color) dark:hover:border-(--tech-color-dark) dark:hover:[&>svg]:text-(--tech-color-dark)"
                             >
                                 {Icon && (
                                     <Icon
