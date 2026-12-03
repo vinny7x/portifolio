@@ -1,6 +1,11 @@
+import type { CSSProperties } from "react";
+
+import { techColors } from "@/data/tech-colors";
+import { techIcons } from "@/data/tech-icons";
 import { cn } from "@/lib/utils";
 
 import { details } from "./details";
+import { groups } from "./groups";
 
 export type AboutSectionProps = {
   id?: string;
@@ -77,6 +82,58 @@ export function AboutSection({
               </div>
             ))}
           </aside>
+        </div>
+
+        <div className="mt-14 border-t border-border pt-8">
+          <h3 className="font-heading text-lg font-semibold tracking-tight">
+            Tecnologias
+          </h3>
+          <p className="mt-2 max-w-lg text-[15px] leading-relaxed text-muted-foreground">
+            Ferramentas e linguagens que já coloquei em prática em projetos e
+            estudos.
+          </p>
+          <div className="mt-5">
+            {groups.map((group) => (
+              <div
+                key={group.label}
+                className="grid gap-3 border-b border-border py-4 sm:grid-cols-[9rem_1fr] sm:items-start sm:gap-8 group"
+              >
+                <p className="font-mono text-[10px] tracking-wider text-muted-foreground uppercase sm:pt-1.5 group-hover:text-foreground transition-colors duration-200">
+                  {group.label}
+                </p>
+
+                <ul className="flex flex-wrap gap-2">
+                  {group.items.map((tech) => {
+                    const Icon = techIcons[tech];
+                    const color = techColors[tech];
+
+                    return (
+                      <li
+                        key={tech}
+                        style={
+                          color
+                            ? ({
+                              "--tech-color": color.light,
+                              "--tech-color-dark": color.dark,
+                            } as CSSProperties)
+                            : undefined
+                        }
+                        className="inline-flex items-center gap-2 rounded-md border border-border bg-elevated/60 px-2.5 py-1.5 text-[13px] transition-[color,transform,border-color] duration-200 select-none hover:border-(--tech-color) hover:[&>svg]:text-(--tech-color) dark:hover:border-(--tech-color-dark) dark:hover:[&>svg]:text-(--tech-color-dark) hover:scale-105"
+                      >
+                        {Icon && (
+                          <Icon
+                            aria-hidden="true"
+                            className="size-4 text-foreground/70 transition-colors duration-200"
+                          />
+                        )}
+                        {tech}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
