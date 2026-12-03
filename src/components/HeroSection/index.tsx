@@ -74,13 +74,13 @@ export function HeroSection({
               {education.map((item) => (
                 <div
                   key={`${item.title}-${item.institution ?? ""}`}
-                  className="flex flex-col gap-0.5 border-b border-border py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+                  className="flex flex-col gap-0.5 border-b border-border py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 group"
                 >
                   <dt className="flex items-center gap-2.5 text-sm font-medium text-foreground">
                     {item.icon && (
                       <span
                         aria-hidden="true"
-                        className="text-muted-foreground [&>svg]:size-4"
+                        className="text-muted-foreground [&>svg]:size-4 group-hover:[&>svg]:text-primary transition-colors duration-200"
                       >
                         {item.icon}
                       </span>
@@ -89,7 +89,7 @@ export function HeroSection({
                   </dt>
 
                   {item.institution && (
-                    <dd className="pl-6.5 text-sm text-muted-foreground sm:pl-0 sm:text-right">
+                    <dd className="pl-6.5 text-sm text-muted-foreground sm:pl-0 sm:text-right group-hover:text-primary transition-colors duration-200">
                       {item.institution}
                     </dd>
                   )}
@@ -107,14 +107,14 @@ export function HeroSection({
 
         {image && (
           <div className="w-44 sm:w-48 lg:w-full lg:justify-self-end">
-            <div className="relative aspect-square overflow-hidden rounded-lg border border-border bg-elevated">
+            <div className="group relative aspect-square overflow-hidden rounded-lg border border-border bg-elevated transition-colors duration-300 hover:border-primary/40">
               <Image
                 src={image.src}
                 alt={image.alt}
                 fill
                 preload={image.preload}
                 sizes="(max-width: 640px) 176px, (max-width: 1024px) 192px, 256px"
-                className="object-cover"
+                className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
               />
             </div>
           </div>
