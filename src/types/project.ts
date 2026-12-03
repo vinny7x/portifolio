@@ -5,7 +5,7 @@ export type Project = {
     title: string;
     description: string;
     image: string;
-    technologies: (Array<keyof typeof techIcons> | string)[];
+    technologies: (keyof typeof techIcons | string)[];
     github?: string;
     demo?: string;
     featured?: boolean;
