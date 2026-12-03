@@ -1,25 +1,11 @@
-
 import { cn } from "@/lib/utils";
+
+import { details } from "./details";
 
 export type AboutSectionProps = {
   id?: string;
   className?: string;
 };
-
-const details = [
-  {
-    label: "Formação",
-    value: "Engenharia de Software",
-  },
-  {
-    label: "Área de interesse",
-    value: "Desenvolvimento Full Stack",
-  },
-  {
-    label: "Foco atual",
-    value: "Aprendizado e projetos pessoais",
-  },
-];
 
 export function AboutSection({
   id = "about",
@@ -73,17 +59,20 @@ export function AboutSection({
 
           {/* Informações */}
           <aside className="h-fit border-t border-border lg:mt-2">
-            {details.map((detail) => (
+            {details.map(({ icon: Icon, label, value }) => (
               <div
-                key={detail.label}
-                className="border-b border-border py-5"
+                key={label}
+                className="border-b border-border py-5 group"
               >
-                <p className="font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
-                  {detail.label}
+                <p className="flex items-center gap-2 font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
+                  <span aria-hidden="true" className="shrink-0 [&>svg]:size-3.5 group-hover:[&>svg]:text-primary transition-colors duration-200">
+                    <Icon />
+                  </span>
+                  {label}
                 </p>
 
                 <p className="mt-2 text-sm font-medium tracking-tight">
-                  {detail.value}
+                  {value}
                 </p>
               </div>
             ))}
