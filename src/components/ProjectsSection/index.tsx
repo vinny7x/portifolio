@@ -69,7 +69,7 @@ function ProjectsSection() {
                     onProgress={syncState}
                     onResize={syncState}
                     onBreakpoint={syncState}
-                    className={`mt-10 w-full min-w-0 transition-opacity duration-150 ${swiperReady ? "opacity-100" : "opacity-0"}`}
+                    className={`mt-10 w-full min-w-0 transition-opacity duration-150 ${swiperReady ? "opacity-100" : "opacity-0"} cursor-grab active:cursor-grabbing`}
                 >
                     {projectsSorted.map((project) => (
                         <SwiperSlide key={project.id} className="h-auto min-w-0">
