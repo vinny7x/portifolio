@@ -34,7 +34,7 @@ export default function Home() {
           image={{
             src: "/images/profile.jpg",
             alt: "Retrato de Vinny",
-            priority: true,
+            preload: true,
           }}
         />
         <AboutSection />

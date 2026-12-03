@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 export type HeroSectionImage = {
   src: string | StaticImageData;
   alt: string;
-  priority?: boolean;
+  preload?: boolean;
 };
 
 export type HeroEducation = {
@@ -112,7 +112,7 @@ export function HeroSection({
                 src={image.src}
                 alt={image.alt}
                 fill
-                priority={image.priority}
+                preload={image.preload}
                 sizes="(max-width: 640px) 176px, (max-width: 1024px) 192px, 256px"
                 className="object-cover"
               />
