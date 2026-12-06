@@ -118,7 +118,7 @@ export function AboutSection({
                             } as CSSProperties)
                             : undefined
                         }
-                        className="inline-flex items-center gap-2 rounded-md border border-border bg-elevated/60 px-2.5 py-1.5 text-[13px] transition-[color,transform,border-color] duration-200 select-none hover:border-(--tech-color) hover:[&>svg]:text-(--tech-color) dark:hover:border-(--tech-color-dark) dark:hover:[&>svg]:text-(--tech-color-dark) hover:scale-105"
+                        className="inline-flex items-center gap-2 rounded-md border border-border bg-elevated/60 px-2.5 py-1.5 text-[13px] transition-[color,transform,border-color] duration-200 select-none hover:border-(--tech-color) hover:[&>svg]:text-(--tech-color) dark:hover:border-(--tech-color-dark) dark:hover:[&>svg]:text-(--tech-color-dark) hover:scale-105 active:border-(--tech-color) active:[&>svg]:text-(--tech-color) dark:active:border-(--tech-color-dark) dark:active:[&>svg]:text-(--tech-color-dark) active:scale-105"
                       >
                         {Icon && (
                           <Icon
