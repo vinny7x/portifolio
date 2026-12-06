@@ -2,17 +2,27 @@ import type { CSSProperties } from "react";
 
 import { techColors } from "@/data/tech-colors";
 import { techIcons } from "@/data/tech-icons";
+import { cn } from "@/lib/utils";
 import { Project } from "@/types/project";
 import { ExternalLink, StarIcon } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import Image from "next/image";
 
-const cardLink =
-    "inline-flex items-center gap-2 rounded-sm text-xs font-medium text-muted-foreground transition-colors duration-200 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
+const cardLink = cn(
+    "inline-flex items-center gap-2 rounded-sm text-xs font-medium",
+    "text-muted-foreground transition-colors duration-200 hover:text-foreground",
+    "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary",
+);
 
 function Card({ project }: { project: Project; }) {
     return (
-        <article className="group flex h-full flex-col overflow-hidden rounded-lg border border-border bg-card transition-colors duration-300 hover:border-primary/40 focus-within:border-primary/40">
+        <article
+            className={cn(
+                "group flex h-full flex-col overflow-hidden rounded-lg border border-border",
+                "bg-card transition-colors duration-300",
+                "hover:border-primary/40 focus-within:border-primary/40",
+            )}
+        >
             <div className="relative aspect-3/2 w-full overflow-hidden border-b border-border bg-elevated">
                 <Image
                     src={project.image}
@@ -31,7 +41,13 @@ function Card({ project }: { project: Project; }) {
                     </h3>
 
                     {project.featured && (
-                        <span className="mt-0.5 inline-flex shrink-0 items-center gap-1.5 rounded-full border border-primary/25 bg-primary/10 px-2 py-0.5 font-mono text-[10px] font-medium tracking-wider text-primary uppercase">
+                        <span
+                            className={cn(
+                                "mt-0.5 inline-flex shrink-0 items-center gap-1.5 rounded-full",
+                                "border border-primary/25 bg-primary/10 px-2 py-0.5",
+                                "font-mono text-[10px] font-medium tracking-wider text-primary uppercase",
+                            )}
+                        >
                             <StarIcon aria-hidden="true" className="size-3" />
                             Destaque
                         </span>
@@ -58,7 +74,13 @@ function Card({ project }: { project: Project; }) {
                                         } as CSSProperties)
                                         : undefined
                                 }
-                                className="inline-flex items-center gap-1.5 rounded-md border border-border bg-elevated/60 px-2 py-1 text-[11px] text-muted-foreground transition-colors duration-200 hover:border-(--tech-color) hover:[&>svg]:text-(--tech-color) dark:hover:border-(--tech-color-dark) dark:hover:[&>svg]:text-(--tech-color-dark)"
+                                className={cn(
+                                    "inline-flex items-center gap-1.5 rounded-md border border-border",
+                                    "bg-elevated/60 px-2 py-1 text-[11px] text-muted-foreground",
+                                    "transition-colors duration-200",
+                                    "hover:border-(--tech-color) hover:[&>svg]:text-(--tech-color)",
+                                    "dark:hover:border-(--tech-color-dark) dark:hover:[&>svg]:text-(--tech-color-dark)",
+                                )}
                             >
                                 {Icon && (
                                     <Icon

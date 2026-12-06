@@ -61,7 +61,10 @@ export function NavBar({ className }: NavBarProps) {
       <div className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between">
         <a
           href="#home"
-          className="font-heading text-base font-semibold tracking-tight text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+          className={cn(
+            "font-heading text-base font-semibold tracking-tight text-foreground",
+            "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary",
+          )}
         >
           Vinny7x<span className="text-primary">.</span>dev
         </a>
@@ -78,7 +81,8 @@ export function NavBar({ className }: NavBarProps) {
                     aria-current={isActive ? "location" : undefined}
                     onClick={() => setActiveSection(item.id)}
                     className={cn(
-                      "group relative block py-2 text-[13px] transition-colors duration-200 sm:text-sm",
+                      "group relative block py-2 text-[13px] transition-colors duration-200",
+                      "sm:text-sm",
                       isActive
                         ? "text-foreground"
                         : "text-muted-foreground hover:text-foreground",
@@ -88,7 +92,8 @@ export function NavBar({ className }: NavBarProps) {
 
                     <span
                       className={cn(
-                        "absolute right-0 bottom-0 left-0 h-0.5 origin-left rounded-full bg-primary transition-transform duration-300 ease-out",
+                        "absolute right-0 bottom-0 left-0 h-0.5 origin-left rounded-full",
+                        "bg-primary transition-transform duration-300 ease-out",
                         isActive
                           ? "scale-x-100"
                           : "scale-x-0 group-hover:scale-x-100",
@@ -111,7 +116,11 @@ export function NavBar({ className }: NavBarProps) {
                 onClick={() =>
                   setTheme(resolvedTheme === "dark" ? "light" : "dark")
                 }
-                className="flex cursor-pointer justify-center text-muted-foreground transition-colors duration-200 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                className={cn(
+                  "flex cursor-pointer justify-center text-muted-foreground",
+                  "transition-colors duration-200 hover:text-foreground",
+                  "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary",
+                )}
               >
                 {!mounted ? (
                   <span className="size-4.5" />

@@ -56,14 +56,24 @@ export function ContactSection({
       )}
     >
       <div className="mx-auto w-full max-w-5xl">
-        <p className="flex items-center gap-3 font-mono text-[11px] font-medium tracking-[0.18em] text-muted-foreground uppercase">
+        <p
+          className={cn(
+            "flex items-center gap-3 font-mono text-[11px] font-medium",
+            "tracking-[0.18em] text-muted-foreground uppercase",
+          )}
+        >
           <span aria-hidden="true" className="h-px w-6 bg-primary" />
           Contato
         </p>
 
         <div className="mt-8 grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
           <div>
-            <h2 className="max-w-md font-heading text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-4xl">
+            <h2
+              className={cn(
+                "max-w-md font-heading text-3xl leading-tight font-semibold",
+                "tracking-tight text-balance sm:text-4xl",
+              )}
+            >
               Vamos conversar.
             </h2>
 
@@ -85,12 +95,20 @@ export function ContactSection({
                     href={link.href}
                     target={isExternal ? "_blank" : undefined}
                     rel={isExternal ? "noopener noreferrer" : undefined}
-                    className="group flex items-center justify-between gap-4 border-b border-border py-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                    className={cn(
+                      "group flex items-center justify-between gap-4 border-b border-border py-4",
+                      "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary",
+                    )}
                   >
                     <span className="flex min-w-0 items-center gap-3.5">
                       <span
                         aria-hidden="true"
-                        className="flex size-9 shrink-0 items-center justify-center rounded-md border border-border bg-elevated/60 text-muted-foreground transition-colors duration-200 group-hover:border-primary/40 group-hover:text-primary"
+                        className={cn(
+                          "flex size-9 shrink-0 items-center justify-center rounded-md",
+                          "border border-border bg-elevated/60 text-muted-foreground",
+                          "transition-colors duration-200",
+                          "group-hover:border-primary/40 group-hover:text-primary",
+                        )}
                       >
                         <Icon className="size-4" />
                       </span>
@@ -108,7 +126,12 @@ export function ContactSection({
 
                     <ArrowUpRightIcon
                       aria-hidden="true"
-                      className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground"
+                      className={cn(
+                        "size-4 shrink-0 text-muted-foreground",
+                        "transition-transform duration-200",
+                        "group-hover:-translate-y-0.5 group-hover:translate-x-0.5",
+                        "group-hover:text-foreground",
+                      )}
                     />
                   </a>
                 </li>

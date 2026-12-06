@@ -25,7 +25,12 @@ export function AboutSection({
       )}
     >
       <div className="mx-auto w-full max-w-5xl">
-        <p className="flex items-center gap-3 font-mono text-[11px] font-medium tracking-[0.18em] text-muted-foreground uppercase">
+        <p
+          className={cn(
+            "flex items-center gap-3 font-mono text-[11px] font-medium",
+            "tracking-[0.18em] text-muted-foreground uppercase",
+          )}
+        >
           <span aria-hidden="true" className="h-px w-6 bg-primary" />
           Sobre mim
         </p>
@@ -33,11 +38,21 @@ export function AboutSection({
         <div className="mt-8 grid gap-12 lg:grid-cols-[1.4fr_0.6fr] lg:gap-20">
           {/* Apresentação */}
           <div>
-            <h2 className="max-w-lg font-heading text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-4xl">
+            <h2
+              className={cn(
+                "max-w-lg font-heading text-3xl leading-tight font-semibold",
+                "tracking-tight text-balance sm:text-4xl",
+              )}
+            >
               Gosto de criar coisas e entender como elas funcionam.
             </h2>
 
-            <div className="mt-7 flex max-w-2xl flex-col gap-5 text-[15px] leading-[1.85] text-muted-foreground">
+            <div
+              className={cn(
+                "mt-7 flex max-w-2xl flex-col gap-5 text-[15px]",
+                "leading-[1.85] text-muted-foreground",
+              )}
+            >
               <p>
                 Sou o Vinny, estudante de Engenharia de Software e alguém que
                 gosta de explorar o mundo da tecnologia. Meu interesse pela
@@ -69,8 +84,19 @@ export function AboutSection({
                 key={label}
                 className="border-b border-border py-5 group"
               >
-                <p className="flex items-center gap-2 font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
-                  <span aria-hidden="true" className="shrink-0 [&>svg]:size-3.5 group-hover:[&>svg]:text-primary transition-colors duration-200">
+                <p
+                  className={cn(
+                    "flex items-center gap-2 font-mono text-[10px]",
+                    "tracking-wider text-muted-foreground uppercase",
+                  )}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "shrink-0 transition-colors duration-200",
+                      "[&>svg]:size-3.5 group-hover:[&>svg]:text-primary",
+                    )}
+                  >
                     <Icon />
                   </span>
                   {label}
@@ -96,9 +122,17 @@ export function AboutSection({
             {groups.map((group) => (
               <div
                 key={group.label}
-                className="grid gap-3 border-b border-border py-4 sm:grid-cols-[9rem_1fr] sm:items-start sm:gap-8 group"
+                className={cn(
+                  "group grid gap-3 border-b border-border py-4",
+                  "sm:grid-cols-[9rem_1fr] sm:items-start sm:gap-8",
+                )}
               >
-                <p className="font-mono text-[10px] tracking-wider text-muted-foreground uppercase sm:pt-1.5 group-hover:text-foreground transition-colors duration-200">
+                <p
+                  className={cn(
+                    "font-mono text-[10px] tracking-wider text-muted-foreground uppercase",
+                    "sm:pt-1.5 group-hover:text-foreground transition-colors duration-200",
+                  )}
+                >
                   {group.label}
                 </p>
 
@@ -118,7 +152,17 @@ export function AboutSection({
                             } as CSSProperties)
                             : undefined
                         }
-                        className="inline-flex items-center gap-2 rounded-md border border-border bg-elevated/60 px-2.5 py-1.5 text-[13px] transition-[color,transform,border-color] duration-200 select-none hover:border-(--tech-color) hover:[&>svg]:text-(--tech-color) dark:hover:border-(--tech-color-dark) dark:hover:[&>svg]:text-(--tech-color-dark) hover:scale-105 active:border-(--tech-color) active:[&>svg]:text-(--tech-color) dark:active:border-(--tech-color-dark) dark:active:[&>svg]:text-(--tech-color-dark) active:scale-105"
+                        className={cn(
+                          "inline-flex items-center gap-2 rounded-md border border-border",
+                          "bg-elevated/60 px-2.5 py-1.5 text-[13px] select-none",
+                          "transition-[color,transform,border-color] duration-200",
+                          "hover:border-(--tech-color) hover:[&>svg]:text-(--tech-color)",
+                          "dark:hover:border-(--tech-color-dark) dark:hover:[&>svg]:text-(--tech-color-dark)",
+                          "hover:scale-105",
+                          "active:border-(--tech-color) active:[&>svg]:text-(--tech-color)",
+                          "dark:active:border-(--tech-color-dark) dark:active:[&>svg]:text-(--tech-color-dark)",
+                          "active:scale-105",
+                        )}
                       >
                         {Icon && (
                           <Icon

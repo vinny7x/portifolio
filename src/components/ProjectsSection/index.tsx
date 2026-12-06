@@ -1,14 +1,20 @@
 'use client';
 import { useState } from "react";
 import projects from "@/data/projects.json";
+import { cn } from "@/lib/utils";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
 import Card from "./Card";
 
-const navButton =
-    "flex h-10 w-10 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:border-primary/40 hover:bg-elevated hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:pointer-events-none disabled:opacity-40 cursor-pointer";
+const navButton = cn(
+    "flex h-10 w-10 items-center justify-center rounded-md border border-border",
+    "text-muted-foreground transition-colors",
+    "hover:border-primary/40 hover:bg-elevated hover:text-foreground",
+    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+    "cursor-pointer disabled:pointer-events-none disabled:opacity-40",
+);
 
 function ProjectsSection() {
     const [swiper, setSwiper] = useState<SwiperType | null>(null);
@@ -36,13 +42,23 @@ function ProjectsSection() {
             className="scroll-mt-20 border-t border-border px-6 py-20 sm:px-8 sm:py-24"
         >
             <div className="mx-auto w-full max-w-5xl">
-                <p className="flex items-center gap-3 font-mono text-[11px] font-medium tracking-[0.18em] text-muted-foreground uppercase">
+                <p
+                    className={cn(
+                        "flex items-center gap-3 font-mono text-[11px] font-medium",
+                        "tracking-[0.18em] text-muted-foreground uppercase",
+                    )}
+                >
                     <span aria-hidden="true" className="h-px w-6 bg-primary" />
                     Projetos
                 </p>
 
                 <div className="mt-8">
-                    <h2 className="max-w-xl font-heading text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-4xl">
+                    <h2
+                        className={cn(
+                            "max-w-xl font-heading text-3xl leading-tight font-semibold",
+                            "tracking-tight text-balance sm:text-4xl",
+                        )}
+                    >
                         Algumas coisas que tenho construído.
                     </h2>
 
@@ -69,7 +85,11 @@ function ProjectsSection() {
                     onProgress={syncState}
                     onResize={syncState}
                     onBreakpoint={syncState}
-                    className={`mt-10 w-full min-w-0 transition-opacity duration-150 ${swiperReady ? "opacity-100" : "opacity-0"} cursor-grab active:cursor-grabbing`}
+                    className={cn(
+                        "mt-10 w-full min-w-0 transition-opacity duration-150",
+                        swiperReady ? "opacity-100" : "opacity-0",
+                        "cursor-grab active:cursor-grabbing",
+                    )}
                 >
                     {projectsSorted.map((project) => (
                         <SwiperSlide key={project.id} className="h-auto min-w-0">
